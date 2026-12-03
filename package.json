@@ -1,0 +1,9 @@
+{
+  "name": "masarefy-android-wrapper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android wrapper for Masarefy PWA",
+  "scripts": {
+    "build:android": "cap sync android"
+  }
+}
