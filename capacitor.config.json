@@ -1,0 +1,13 @@
+{
+  "appId": "com.masarefy.app",
+  "appName": "مصاريفي",
+  "webDir": "www",
+  "server": {
+    "url": "https://masarefy-app-eg-update.vercel.app",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
