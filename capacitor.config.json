@@ -3,7 +3,7 @@
   "appName": "مصاريفي",
   "webDir": "www",
   "server": {
-    "url": "https://masarefy-app-eg-update.vercel.app",
+    "url": "https://masarefy-app-eg-update-git-apk-build-setup-ahmed-8858.vercel.app",
     "cleartext": false,
     "androidScheme": "https"
   },
