@@ -31,11 +31,12 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Install Capacitor
-        run: npm install @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
+        run: npm install @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7 @capacitor/filesystem@^7 @capacitor/share@^7 esbuild
       - name: Prepare web assets and Capacitor config
         run: |
           mkdir -p www
           cp index.html www/index.html
+          npx esbuild native-backup.js --bundle --format=iife --outfile=www/native-backup.bundle.js
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.ahmed.masarefy",
