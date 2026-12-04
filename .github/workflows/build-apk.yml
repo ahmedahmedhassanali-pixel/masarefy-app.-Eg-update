@@ -8,7 +8,7 @@ on:
       branch:
         description: "Branch to build"
         required: true
-        default: "apk-build-setup"
+        default: "main"
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.branch || 'apk-build-setup' }}
+          ref: ${{ inputs.branch || github.ref_name }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
