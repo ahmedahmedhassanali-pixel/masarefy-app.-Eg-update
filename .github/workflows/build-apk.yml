@@ -32,13 +32,21 @@ jobs:
           java-version: 21
       - name: Install Capacitor
         run: npm install @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
-      - name: Generate Android project
-        run: npx cap add android
-      - name: Prepare web assets
+      - name: Prepare web assets and Capacitor config
         run: |
           mkdir -p www
           cp index.html www/index.html
-          mkdir -p android/app/src/main/assets
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.ahmed.masarefy",
+            "appName": "Masarefy",
+            "webDir": "www"
+          }
+          EOF
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Prepare Android assets
+        run: mkdir -p android/app/src/main/assets
       - name: Sync Android project
         run: npx cap sync android
       - name: Build debug APK
