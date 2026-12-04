@@ -145,6 +145,11 @@ body.reports-page-active #app #sortDays{cursor:pointer;pointer-events:auto;touch
 .side-menu-toggle .menu-hamburger span{display:block!important;width:18px!important;height:2px!important;background:#fff!important;border-radius:2px!important}
 .side-menu-toggle .menu-title{display:inline-block!important;width:auto!important;height:auto!important;color:#fff!important;font-family:inherit!important;font-size:17px!important;font-weight:750!important;letter-spacing:.35px!important;line-height:1!important;white-space:nowrap!important}
 
+/* Ensure the hamburger and Reports label render side by side */
+.side-menu-toggle{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;font-size:17px!important;line-height:1!important}
+.side-menu-toggle .menu-hamburger{display:flex!important;flex:0 0 20px!important;flex-direction:column!important;gap:5px!important;width:20px!important;height:auto!important}
+.side-menu-toggle .menu-hamburger i{display:block!important;width:18px!important;height:2px!important;background:#fff!important;border-radius:2px!important}
+.side-menu-toggle strong.menu-title{display:inline-block!important;position:static!important;visibility:visible!important;opacity:1!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:Arial,sans-serif!important;font-size:17px!important;font-weight:700!important;letter-spacing:.3px!important;line-height:1.2!important;white-space:nowrap!important}
 /* Fixed full-width navy menu bar */
 .side-menu-toggle{
  position:fixed!important;top:0!important;left:0!important;right:0!important;
@@ -165,7 +170,7 @@ html.native-capacitor body{padding-top:calc(64px + max(env(safe-area-inset-top,0
 html.native-capacitor .quick-menu{top:calc(64px + max(env(safe-area-inset-top,0px),28px) + 8px)!important}
 </style>
 </head><body>
-<button type="button" class="side-menu-toggle" id="menuBtn" aria-label="Reports menu" aria-expanded="false"><span class="menu-hamburger"><span></span><span></span><span></span></span><span class="menu-title">Reports</span></button>
+<button type="button" class="side-menu-toggle" id="menuBtn" aria-label="Reports menu" aria-expanded="false"><span class="menu-hamburger" aria-hidden="true"><i></i><i></i><i></i></span><strong class="menu-title">Reports</strong></button>
 <div class="quick-menu-backdrop" id="quickMenuBackdrop"><section class="quick-menu" role="menu"><button type="button" class="navbtn language-menu-btn" id="languageToggle" role="menuitem"><span class="navicon">🌐</span><span>تغيير اللغة</span></button><button type="button" class="navbtn" data-page="الصيانة الدورية"><span class="navicon">⚙</span><span>الصيانة الدورية</span></button><button type="button" class="navbtn" data-page="النسخ الاحتياطي"><span class="navicon">⬇</span><span>النسخ الاحتياطي</span></button></section></div>
 <main class="wrap" id="app"></main><div class="toast" id="toast"></div><div class="reminder-backdrop" id="reminderBackdrop"><section class="reminder-box"><h2>⏰ تذكير بموعد الدفع</h2><p class="muted">المصروفات التالية موعد دفعها غدًا:</p><div id="reminderItems"></div><div class="btnrow"><button type="button" class="btn" id="reminderClose">حسنًا</button></div></section></div><div class="day-backdrop" id="dayBackdrop"><section class="day-modal"><div class="editor-head"><h2>عمل يوم جديد</h2><button type="button" class="editor-close" id="dayClose" aria-label="إلغاء التسجيل">×</button></div><div id="dayFormHost"></div></section></div><div class="editor-backdrop" id="editorBackdrop"><section class="editor-box"><div class="editor-head"><h2 id="editorTitle">تعديل البند</h2><button type="button" class="editor-close" id="editorClose">×</button></div><form id="editorForm"><div id="editorFields"></div><div class="editor-actions"><button type="button" class="editor-delete" id="editorDelete">🗑 حذف البند</button><button type="submit" class="editor-save">حفظ التعديل</button></div></form></section></div>
 <script>
